@@ -7,7 +7,7 @@
 ## 🔗 Полезные ссылки
 
 - 🌐 **Ссылка на сам сайт:** [https://baktykul.github.io/Weather-App-/](https://baktykul.github.io/Weather-App-/)
-- 💻 **GitHub Repository:** [https://github.com/Baktykul/Weather-App-/blob/main/README.md](https://github.com/Baktykul/Weather-App-/blob/main/README.md)
+- 💻 **GitHub Repository:** [https://github.com/Baktykul/Weather-App-](https://github.com/Baktykul/Weather-App-)
 - 🎨 **Макет в Figma:** [Добавить ссылку]()
 - 📊 **Презентация:** [Добавить ссылку]()
 
