@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7fc">
+  <title>МетеоГид — погода на сегодня</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <strong class="brand"><span class="brand-icon" aria-hidden="true">☀</span> Метео<span>Гид</span></strong>
+      <time id="today"></time>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">☼ &nbsp; ПОГОДА И СОВЕТЫ</p>
+    <h1>Погода на сегодня</h1>
+    <p class="intro">Проверьте прогноз, подберите одежду и сравните погоду в разных городах.</p>
+
+    <form id="search-form" class="search">
+      <input id="city-input" aria-label="Название города" placeholder="Введите название города" required>
+      <button class="primary" type="submit">Найти</button>
+      <button class="secondary" type="button" id="location">Моё местоположение</button>
+    </form>
+
+    <div class="popular" id="popular"><span>Популярные:</span></div>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <div class="dashboard">
+      <section class="weather" id="weather" aria-label="Текущая погода">
+        <div class="hero">
+          <svg class="weather-art" id="weather-art" viewBox="0 0 390 286" aria-hidden="true">
+            <defs>
+              <linearGradient id="sun" x2="0.8" y2="1">
+                <stop stop-color="#ffe68b"/><stop offset="1" stop-color="#f5ad48"/>
+              </linearGradient>
+              <linearGradient id="cloud" x2="0.2" y2="1">
+                <stop stop-color="#fff"/><stop offset="1" stop-color="#d7c9fc"/>
+              </linearGradient>
+              <filter id="shadow" x="-25%" y="-35%" width="150%" height="190%">
+                <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#7659c1" flood-opacity=".24"/>
+              </filter>
+            </defs>
+            <g fill="none" stroke="#fff" opacity=".55">
+              <circle cx="205" cy="140" r="124"/><circle cx="205" cy="140" r="97"/>
+            </g>
+            <g fill="#fff">
+              <path d="M92 76q2 8 10 10-8 2-10 10-2-8-10-10 8-2 10-10ZM315 170q2 8 10 10-8 2-10 10-2-8-10-10 8-2 10-10Z"/>
+              <circle cx="59" cy="155" r="3"/><circle cx="296" cy="224" r="3"/>
+            </g>
+            <circle class="art-sun" cx="231" cy="105" r="61" fill="url(#sun)" filter="url(#shadow)"/>
+            <path class="art-cloud" d="M119 207c-22 0-39-16-39-36s16-34 36-36c6-25 27-43 54-43 25 0 46 15 53 38 6-2 11-3 17-3 23 0 42 18 42 40s-18 40-42 40Z" fill="url(#cloud)" filter="url(#shadow)"/>
+            <path class="art-rain" d="m132 219-7 13m41-13-7 13m41-13-7 13m41-13-7 13" fill="none" stroke="#7551cf" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+
+          <span class="badge" id="forecast-label">Пример прогноза</span>
+          <h2 id="city">Бишкек, Кыргызстан</h2>
+          <p class="temperature"><span id="temperature">+24°</span><sup>C</sup></p>
+          <p id="condition">Переменная облачность</p>
+        </div>
+
+        <div class="weather-bottom">
+          <dl class="metrics">
+            <div><dt>Ощущается</dt><dd id="feels">+26°C</dd></div>
+            <div><dt>Ветер</dt><dd id="wind">11 км/ч</dd></div>
+            <div><dt>Осадки</dt><dd id="rain">10%</dd></div>
+          </dl>
+          <button class="secondary" type="button" id="add">+ К сравнению</button>
+        </div>
+      </section>
+
+      <section class="panel advice" aria-labelledby="advice-title">
+        <h2 id="advice-title">Совет на сегодня</h2>
+        <p>Что надеть и брать ли зонт?</p>
+        <div class="tip">
+          <span class="tip-icon mint" aria-hidden="true">☂</span>
+          <div><h3>Зонт</h3><p id="umbrella">Зонт не нужен. Вероятность осадков низкая.</p></div>
+        </div>
+        <div class="tip">
+          <span class="tip-icon" aria-hidden="true">◇</span>
+          <div><h3>Одежда</h3><p id="clothes">Лёгкая одежда: футболка или рубашка.</p></div>
+        </div>
+        <p class="advice-note">✧ Советы учитывают прогноз для выбранного города.</p>
+      </section>
+    </div>
+
+    <section class="panel compare" aria-labelledby="compare-title">
+      <div class="compare-head">
+        <div>
+          <h2 id="compare-title">Сравнение городов</h2>
+          <p>Добавьте до 4 городов и сравните их погоду.</p>
+        </div>
+        <div class="compare-actions">
+          <span id="count" class="badge"></span>
+          <button class="plain" id="clear" type="button">Очистить</button>
+        </div>
+      </div>
+      <div id="compare-list" class="compare-grid"></div>
+    </section>
+
+    <footer>
+      <span>МетеоГид</span>
+      <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Источник прогноза: Open-Meteo</a>
+    </footer>
+  </main>
+</body>
+</html>
