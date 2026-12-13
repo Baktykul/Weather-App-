@@ -8,7 +8,7 @@
 
 - 🌐 **Ссылка на сам сайт:** [https://baktykul.github.io/Weather-App-/](https://baktykul.github.io/Weather-App-/)
 - 💻 **GitHub Repository:** [https://github.com/Baktykul/Weather-App-](https://github.com/Baktykul/Weather-App-)
-- 🎨 **Макет в Figma:** [Добавить ссылку]()
+- 🎨 **Макет в Figma:** [https://www.figma.com/design/KKH3P8lC9Gcn2fUayAUUPy/Weather-App?node-id=0-1&t=fsQLpO8pLFKUUxhW-1](https://www.figma.com/design/KKH3P8lC9Gcn2fUayAUUPy/Weather-App?node-id=0-1&t=fsQLpO8pLFKUUxhW-1)
 - 📊 **Презентация:** [Добавить ссылку]()
 
 ## ✨ Основные функции
